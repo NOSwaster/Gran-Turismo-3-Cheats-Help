@@ -49,6 +49,7 @@ patch=1,EE,D0350AF0,extended,02000006
 patch=1,EE,11FBB990,extended,00004268
 patch=1,EE,11FBB9F2,extended,00003A98
 
+//Physics ticks set to 100 for mild stability
 //lines 1-12 are to determine the type of race (in the following order)
 //lines 13-15 are single race rev limit and redline
 //lines 16-18 are championship race
@@ -56,20 +57,20 @@ patch=1,EE,11FBB9F2,extended,00003A98
 //lines 22-24 are machine test
 //lines 25-27 are home -> test run
 //lines 28-30 are arcade race
-[RPM Limits\32000 RPM (New Method, POSSIBLY UNSTABLE)]
+[RPM Limits\32000 RPM (READ DESCRIPTION, Altered New Method)]
 author=Ooper (95%) & Doppler (5%)
-description=Player Car Max RPM 32000 (SAVE STATE BEFORE ALL RACES).
-patch=1,EE,D1F978FC,extended,01000001
+description=Player Car Max RPM 32000. ENTER SETTINGS MENU BEFORE RACE. When you exit settings menu, you have 3 seconds to start race for cheat to remain stable.
+patch=1,EE,D1F978FC,extended,01000100
 patch=1,EE,00350AF0,extended,00000001
-patch=1,EE,D1F9685C,extended,01000001
+patch=1,EE,D1F9685C,extended,01000100
 patch=1,EE,00350AF0,extended,00000002
-patch=1,EE,D1FD0D0C,extended,01000001
+patch=1,EE,D1FD0D0C,extended,01000100
 patch=1,EE,00350AF0,extended,00000003
-patch=1,EE,D1FB728C,extended,01000001
+patch=1,EE,D1FB728C,extended,01000100
 patch=1,EE,00350AF0,extended,00000004
-patch=1,EE,D1FC55BC,extended,01000001
+patch=1,EE,D1FC55BC,extended,01000100
 patch=1,EE,00350AF0,extended,00000005
-patch=1,EE,D1FAC35C,extended,01000001
+patch=1,EE,D1FAC35C,extended,01000100
 patch=1,EE,00350AF0,extended,00000006
 patch=1,EE,D0350AF0,extended,02000001
 patch=1,EE,11FBDAB0,extended,00007D00
@@ -100,4 +101,7 @@ patch=1,EE,11FBDB12,extended,00006D60
 patch=1,EE,D1FCAB50,extended,02000032
 patch=1,EE,11FBCA6C,extended,00007D00
 patch=1,EE,11FBCACE,extended,00006D60
+patch=1,EE,D1FE747C,extended,02000032
+patch=1,EE,11FF1A64,extended,00007D00
+patch=1,EE,11FF1AC6,extended,00006D60
 
