@@ -1,23 +1,18 @@
 gametitle=Gran Turismo 3 [PBPX_955.03;1]NTSC [8AA991B0]
 
-//0350AF0 unused byte now used for conditional execution
-//Single race ticks 1F978FC
-//Championship race ticks 1F9685C
-//License test ticks 1FD0D0C
-//Machine test ticks 1FB728C
-//Home -> test run ticks 1FC55BC
-//Arcade Race Ticks 1FAC35C
+//0350AF0 unused byte now used for conditional execution (Found and implemented by Ooper)
+//Single race ticks 1F978FC (Found and implemented by Ooper)
+//Championship race ticks 1F9685C (Found and implemented by Ooper)
+//License test ticks 1FD0D0C (Found and implemented by Ooper)
+//Machine test ticks 1FB728C (Found by Ooper, Implemented by Doppler Effect)
+//Home -> test run ticks 1FC55BC (Found by Ooper, Implemented by Doppler Effect)
+//Arcade Race Ticks 1FAC35C (Found by Ooper, Implemented by Doppler Effect)
+//Time Trial Ticks 1FBB6B0 (Found and Implemented by Doppler Effect)
 
-//lines 1-12 are to determine the type of race (in the following order)
-//lines 13-15 are single race rev limit and redline
-//lines 16-18 are championship race
-//lines 19-21 are license test
-//lines 22-24 are machine test
-//lines 25-27 are home -> test run
-//lines 28-30 are arcade race
 [RPM Limits\17000 RPM]
 author=Ooper (95%) & Doppler (5%)
 description=Player Car Max RPM 17000
+//race selection in the following order: sim single, sim champ, sim license, sim machine test, sim test run, arcade race, arcade time trial
 patch=1,EE,D1F978FC,extended,01000001
 patch=1,EE,00350AF0,extended,00000001
 patch=1,EE,D1F9685C,extended,01000001
@@ -30,78 +25,90 @@ patch=1,EE,D1FC55BC,extended,01000001
 patch=1,EE,00350AF0,extended,00000005
 patch=1,EE,D1FAC35C,extended,01000001
 patch=1,EE,00350AF0,extended,00000006
+patch=1,EE,D1FBB6B0,extended,01000100
+patch=1,EE,00350AF0,extended,00000007
+//sets rev limit to 17000 and redline to 15000
+//sim single race
 patch=1,EE,D0350AF0,extended,02000001
 patch=1,EE,11FBDAB0,extended,00004268
 patch=1,EE,11FBDB12,extended,00003A98
+//sim championship race
 patch=1,EE,D0350AF0,extended,02000002
 patch=1,EE,11FBCA6C,extended,00004268
 patch=1,EE,11FBCACE,extended,00003A98
+//sim license test
 patch=1,EE,D0350AF0,extended,02000003
 patch=1,EE,11FF1650,extended,00004268
 patch=1,EE,11FF16B2,extended,00003A98
+//sim machine test
 patch=1,EE,D0350AF0,extended,02000004
 patch=1,EE,11FF1900,extended,00004268
 patch=1,EE,11FF1962,extended,00003A98
+//sim test run
 patch=1,EE,D0350AF0,extended,02000005
 patch=1,EE,11FF1A64,extended,00004268
 patch=1,EE,11FF1AC6,extended,00003A98
+//arcade race
 patch=1,EE,D0350AF0,extended,02000006
 patch=1,EE,11FBB990,extended,00004268
 patch=1,EE,11FBB9F2,extended,00003A98
+//arcade time trial
+patch=1,EE,D0350AF0,extended,02000007
+patch=1,EE,11FBB95C,extended,00004268
+patch=1,EE,11FBB9BE,extended,00003A98
+//
 
-//Physics ticks set to 100 for mild stability
-//lines 1-12 are to determine the type of race (in the following order)
-//lines 13-15 are single race rev limit and redline
-//lines 16-18 are championship race
-//lines 19-21 are license test
-//lines 22-24 are machine test
-//lines 25-27 are home -> test run
-//lines 28-30 are arcade race
 [RPM Limits\32000 RPM (READ DESCRIPTION, Altered New Method)]
 author=Ooper (95%) & Doppler (5%)
-description=Player Car Max RPM 32000. ENTER SETTINGS MENU BEFORE RACE. When you exit settings menu, you have 3 seconds to start race for cheat to remain stable.
-patch=1,EE,D1F978FC,extended,01000100
+description=Player Car Max RPM 32000. Begin race within 3 seconds. If you do not, enter settings menu and reenter. In modes without settings menu available, exit to menu and reload.
+//
+//race selection in the following order: sim single, sim champ, sim license, sim machine test, sim test run, arcade race, arcade time trial.
+//Test byte changed at 258 ticks for stability
+patch=1,EE,D1F978FC,extended,01000102
 patch=1,EE,00350AF0,extended,00000001
-patch=1,EE,D1F9685C,extended,01000100
+patch=1,EE,D1F9685C,extended,01000102
 patch=1,EE,00350AF0,extended,00000002
-patch=1,EE,D1FD0D0C,extended,01000100
+patch=1,EE,D1FD0D0C,extended,01000102
 patch=1,EE,00350AF0,extended,00000003
-patch=1,EE,D1FB728C,extended,01000100
+patch=1,EE,D1FB728C,extended,01000102
 patch=1,EE,00350AF0,extended,00000004
-patch=1,EE,D1FC55BC,extended,01000100
+patch=1,EE,D1FC55BC,extended,01000102
 patch=1,EE,00350AF0,extended,00000005
-patch=1,EE,D1FAC35C,extended,01000100
+patch=1,EE,D1FAC35C,extended,01000102
 patch=1,EE,00350AF0,extended,00000006
-patch=1,EE,D0350AF0,extended,02000001
+patch=1,EE,D1FBB6B0,extended,01000102
+patch=1,EE,00350AF0,extended,00000007
+//
+//Rev Limit set to 32000 RPM, Redline set to 28000 RPM
+//Sim Single Race
+patch=1,EE,D0350AF0,extended,03000001
 patch=1,EE,11FBDAB0,extended,00007D00
 patch=1,EE,11FBDB12,extended,00006D60
-patch=1,EE,D0350AF0,extended,02000002
+//Sim Championship Race
+//Extra condition to reset rev limit and redline to 170000 RPM before next race for stability
+patch=1,EE,D0350AF0,extended,03000002
 patch=1,EE,11FBCA6C,extended,00007D00
 patch=1,EE,11FBCACE,extended,00006D60
+patch=1,EE,D1F9685C,extended,02200050
+patch=1,EE,11FBCA6C,extended,00004268
+patch=1,EE,11FBCACE,extended,00004268
+//Sim License Test
 patch=1,EE,D0350AF0,extended,02000003
 patch=1,EE,11FF1650,extended,00007D00
 patch=1,EE,11FF16B2,extended,00006D60
+//Sim Machine Test
 patch=1,EE,D0350AF0,extended,02000004
 patch=1,EE,11FF1900,extended,00007D00
 patch=1,EE,11FF1962,extended,00006D60
+//Sim Test Run
 patch=1,EE,D0350AF0,extended,02000005
 patch=1,EE,11FF1A64,extended,00007D00
 patch=1,EE,11FF1AC6,extended,00006D60
+//Arcade Race
 patch=1,EE,D0350AF0,extended,02000006
 patch=1,EE,11FBB990,extended,00007D00
 patch=1,EE,11FBB9F2,extended,00006D60
-
-
-[RPM Limits\32000 RPM (Old Method, Stable)]
-author=Ooper
-description=Player Car Max RPM 32000 (uses old timer method for stability).
-patch=1,EE,D1FCBB94,extended,02000032
-patch=1,EE,11FBDAB0,extended,00007D00
-patch=1,EE,11FBDB12,extended,00006D60
-patch=1,EE,D1FCAB50,extended,02000032
-patch=1,EE,11FBCA6C,extended,00007D00
-patch=1,EE,11FBCACE,extended,00006D60
-patch=1,EE,D1FE747C,extended,02000032
-patch=1,EE,11FF1A64,extended,00007D00
-patch=1,EE,11FF1AC6,extended,00006D60
-
+//Arcade Time Trial
+patch=1,EE,D0350AF0,extended,02000007
+patch=1,EE,11FBB95C,extended,00007D00
+patch=1,EE,11FBB9BE,extended,00006D60
