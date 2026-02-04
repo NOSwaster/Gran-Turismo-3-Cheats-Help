@@ -81,7 +81,7 @@ patch=1,EE,00350AF0,extended,00000007
 //
 //Rev Limit set to 32000 RPM, Redline set to 28000 RPM
 //Sim Single Race
-patch=1,EE,D0350AF0,extended,03000001
+patch=1,EE,D0350AF0,extended,02000001
 patch=1,EE,11FBDAB0,extended,00007D00
 patch=1,EE,11FBDB12,extended,00006D60
 //Sim Championship Race
